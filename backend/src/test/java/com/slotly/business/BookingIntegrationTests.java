@@ -1,5 +1,6 @@
 package com.slotly.booking;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -22,9 +23,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.core.env.Environment;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.JavaMailSenderImpl;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
@@ -67,6 +71,12 @@ class BookingIntegrationTests {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired(required = false)
+    private JavaMailSender mailSender;
+
+    @Autowired
+    private Environment environment;
 
     private LocalDate futureMonday;
 
@@ -160,6 +170,16 @@ class BookingIntegrationTests {
         mockMvc.perform(patch("/api/bookings/{id}/cancel", bookingId)
                         .header("Authorization", "Bearer " + customerToken))
                 .andExpect(status().isConflict());
+    }
+
+    @Test
+    void javaMailSenderIsConfiguredForMailpit() {
+        assertThat(environment.getProperty("spring.mail.host")).isEqualTo("localhost");
+        assertThat(environment.getProperty("spring.mail.port")).isEqualTo("1025");
+        assertThat(mailSender).isInstanceOf(JavaMailSenderImpl.class);
+        JavaMailSenderImpl impl = (JavaMailSenderImpl) mailSender;
+        assertThat(impl.getHost()).isEqualTo("localhost");
+        assertThat(impl.getPort()).isEqualTo(1025);
     }
 
     @Test
