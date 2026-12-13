@@ -6,12 +6,11 @@ import com.slotly.auth.dto.RegisterRequest;
 import com.slotly.auth.dto.UserResponse;
 import com.slotly.common.ConflictException;
 import com.slotly.common.ResourceNotFoundException;
+import com.slotly.common.TimeZoneUtils;
 import com.slotly.security.JwtService;
 import com.slotly.security.UserPrincipal;
 import com.slotly.user.User;
 import com.slotly.user.UserRepository;
-import java.time.DateTimeException;
-import java.time.ZoneId;
 import java.util.Locale;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -49,7 +48,7 @@ public class AuthService {
             throw new ConflictException("An account with this email already exists");
         }
 
-        String validTimeZone = resolveTimeZone(request.timeZone());
+        String validTimeZone = TimeZoneUtils.validateOrDefaultUtc(request.timeZone());
         String passwordHash = passwordEncoder.encode(request.password());
 
         User user = new User(
@@ -90,17 +89,5 @@ public class AuthService {
 
     private String normalizeEmail(String email) {
         return email.trim().toLowerCase(Locale.ROOT);
-    }
-
-    private String resolveTimeZone(String timeZone) {
-        if (timeZone == null || timeZone.isBlank()) {
-            return "UTC";
-        }
-        String trimmed = timeZone.trim();
-        try {
-            return ZoneId.of(trimmed).getId();
-        } catch (DateTimeException ex) {
-            throw new IllegalArgumentException("Invalid IANA time zone: " + trimmed);
-        }
     }
 }
