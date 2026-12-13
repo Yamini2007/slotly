@@ -259,7 +259,7 @@ export default function MyBookingsPage() {
                   </Link>
                 </div>
                 <p className="text-sm font-medium text-slate-700">
-                  {b.serviceName} · {b.durationMinutes} min · ${b.price}
+                  {b.serviceName} · {b.durationMinutes} min · ₹{b.price}
                 </p>
                 <p className="text-xs text-slate-600">
                   <strong>Your time:</strong> {formatDateTimeInZone(b.startTime, userTimeZone)}

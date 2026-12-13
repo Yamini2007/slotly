@@ -191,7 +191,7 @@ export default function BusinessDetailPage() {
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-semibold text-slate-900">{svc.name}</span>
-                        <span className="text-sm font-bold text-indigo-700">${svc.price}</span>
+                        <span className="text-sm font-bold text-indigo-700">₹{svc.price}</span>
                       </div>
                       {svc.description && (
                         <p className="mt-1 text-xs text-slate-600">{svc.description}</p>

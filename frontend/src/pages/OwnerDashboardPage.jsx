@@ -446,7 +446,7 @@ export default function OwnerDashboardPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700">Price ($)</label>
+                  <label className="block text-xs font-medium text-slate-700">Price (₹)</label>
                   <input
                     type="number"
                     step="0.01"
@@ -527,7 +527,7 @@ export default function OwnerDashboardPage() {
                         )}
                       </div>
                       <p className="text-xs text-slate-600">
-                        {svc.durationMinutes} min · ${svc.price}
+                        {svc.durationMinutes} min · ₹{svc.price}
                         {svc.description ? ` — ${svc.description}` : ''}
                       </p>
                     </div>
