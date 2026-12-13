@@ -84,6 +84,16 @@ public class OwnerBusinessController {
         return ResponseEntity.ok(businessService.updateBusiness(currentUser.getId(), request));
     }
 
+    @GetMapping("/services")
+    @Operation(
+            summary = "List all services for the authenticated owner's business",
+            security = @SecurityRequirement(name = "bearerAuth")
+    )
+    public ResponseEntity<List<ServiceResponse>> listServices(
+            @AuthenticationPrincipal UserPrincipal currentUser) {
+        return ResponseEntity.ok(serviceCatalogService.listOwnerServices(currentUser.getId()));
+    }
+
     @PostMapping("/services")
     @Operation(
             summary = "Add a service to the authenticated owner's business",

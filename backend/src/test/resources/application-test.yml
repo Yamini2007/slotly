@@ -3,3 +3,7 @@ app:
   jwt:
     secret: test-only-jwt-secret-key-at-least-32-characters-long
     expiration-ms: 3600000
+  mail:
+    enabled: false
+  scheduling:
+    enabled: false
