@@ -1,0 +1,5 @@
+# Test profile overrides (merges on top of src/main/resources/application.yml)
+app:
+  jwt:
+    secret: test-only-jwt-secret-key-at-least-32-characters-long
+    expiration-ms: 3600000
